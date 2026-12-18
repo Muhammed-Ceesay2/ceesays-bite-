@@ -1,8 +1,16 @@
+
 @import "tailwindcss";
+
+/* =========================
+   GLOBAL SETTINGS
+========================= */
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #123d2b;
+  --main-color: #123d2b;
+  --accent-color: #f28c28;
+  --light-color: #fff8f0;
 }
 
 @theme inline {
@@ -12,15 +20,256 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%;
+  background: #ffffff;
+  gap: 25px;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--main-color);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--accent-color);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--main-color);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent-color);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.order-btn,
+.explore-btn {
+  display: inline-block;
+  background: var(--accent-color);
+  color: #ffffff;
+  text-decoration: none;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.order-btn:hover,
+.explore-btn:hover {
+  background: #d97516;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 60px 8%;
+  background: #ffffff;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 550px;
+}
+
+.welcome {
+  color: var(--accent-color);
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero h2 {
+  font-size: 65px;
+  line-height: 1.15;
+  color: var(--main-color);
+  margin-bottom: 20px;
+}
+
+.hero h2 span {
+  color: var(--accent-color);
+}
+
+.description {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #555555;
+  margin-bottom: 30px;
+}
+
+.hero-image {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.explore-btn {
+  margin-top: 5px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  background: var(--main-color);
+  color: #ffffff;
+  padding: 45px 8%;
+  text-align: center;
+}
+
+.footer h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.footer h2 span {
+  color: var(--accent-color);
+}
+
+.footer p {
+  margin-top: 12px;
+  color: #e5e5e5;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  color: var(--accent-color);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 20px 5%;
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .hero {
+    padding: 50px 5%;
+  }
+
+  .hero h2 {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .order-btn {
+    padding: 12px 22px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 6%;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero h2 {
+    font-size: 42px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+
+  .hero-image {
+    width: 100%;
+  }
+
+  .hero-image img {
+    height: 300px;
+  }
+
+  .footer {
+    padding: 35px 6%;
+  }
 }
