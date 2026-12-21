@@ -1,9 +1,10 @@
 
-
+import Navbar from "@/components/Navbar";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,25 +34,11 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
 
+        
         {/* Shared Navigation */}
-        <header>
-          <nav className="navbar">
-            <Link href="/" className="logo">
-              Ceesays Bites<span>.</span>
-            </Link>
-
-            <div className="nav-links">
-              <Link href="/">Home</Link>
-              <Link href="/about">About Us</Link>
-              <Link href="/menu">Our Menu</Link>
-              <Link href="/contact">Contact</Link>
-            </div>
-
-            <Link href="/menu" className="order-btn">
-              Order Now
-            </Link>
-          </nav>
-        </header>
+<header>
+  <Navbar />
+</header>
 
         {/* Page Content */}
         <main className="flex-grow">
